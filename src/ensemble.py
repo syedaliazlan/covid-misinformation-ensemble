@@ -1,9 +1,9 @@
-"""Hard-vote ensemble for binary misinformation classification.
+"""Voting ensemble for binary misinformation classification.
 
 The ensemble combines predictions from a list of trained classifiers. For
 binary labels encoded as 0/1, summing integer predictions across models and
-integer-dividing by the number of models is equivalent to a strict majority
-vote: the result is 1 only when at least half of the classifiers voted 1.
+integer-dividing by the number of models gives 1 only when every classifier
+voted 1. This is a unanimity rule, not a majority vote.
 
 This implementation mirrors the approach used in the original thesis. A
 `soft_vote` helper is included as well, to support comparisons in future
@@ -23,11 +23,11 @@ def hard_vote(
     fitted_models: Iterable[Tuple[str, ClassifierMixin]],
     X: csr_matrix,
 ) -> np.ndarray:
-    """Run each fitted classifier on X and return the majority-vote prediction.
+    """Run each fitted classifier on X and return the combined prediction.
 
     The result is an integer array of the same length as `X`. For binary labels
-    encoded as 0 and 1, the output is `1` where at least half of the classifiers
-    predicted 1, and `0` otherwise.
+    encoded as 0 and 1, the output is `1` only where all classifiers predicted 1
+    (unanimity), and `0` otherwise.
     """
     summed = np.zeros(X.shape[0], dtype=np.int64)
     n = 0

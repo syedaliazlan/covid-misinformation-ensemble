@@ -2,7 +2,7 @@
 
 Reads the CONSTRAINT splits, applies preprocessing, fits TF-IDF on the
 training set, trains seven classifiers, evaluates each on the validation set,
-runs the hard-vote ensemble on validation and test, and writes outputs to
+runs the voting ensemble on validation and test, and writes outputs to
 the results directory.
 
 Usage
@@ -116,7 +116,7 @@ def main() -> None:
 
         fitted_models.append((name, model))
 
-    print("[5/6] Running hard-vote ensemble on validation split...")
+    print("[5/6] Running voting ensemble on validation split...")
     ensemble_val_pred = hard_vote(fitted_models, X_val)
     ensemble_metrics = evaluate_predictions(
         "Ensemble (hard vote)", y_val, ensemble_val_pred, y_score=None

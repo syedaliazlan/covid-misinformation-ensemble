@@ -7,7 +7,7 @@ This directory holds the outputs produced by `run.py`. It is empty in version co
 | File | Description |
 |---|---|
 | `per_model_metrics.csv` | One row per classifier, with accuracy, precision (macro), recall (macro), F1 (macro), and ROC-AUC, evaluated on the CONSTRAINT validation split. |
-| `ensemble_metrics.csv` | The same metrics, computed for the hard-vote ensemble on the validation split. |
+| `ensemble_metrics.csv` | The same metrics, computed for the voting ensemble on the validation split. |
 | `per_model_classification_reports.txt` | Full scikit-learn classification reports for each classifier on the validation split. |
 | `test_with_ensemble_predictions.csv` | The original CONSTRAINT test rows with an additional column `ensemble_predictions` containing the ensemble's predicted label. |
 
